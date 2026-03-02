@@ -18,7 +18,7 @@ async function searchCountry(countryName) {
         borderingCountries.innerHTML = "";
 
         // Show spinner
-        spinner.classList.remove('hidden');
+        spinner.style.display="block";
 
         // Fetch country data
         const response = await fetch(`https://restcountries.com/v3.1/name/${countryName}?fullText=true`);
@@ -31,6 +31,7 @@ async function searchCountry(countryName) {
         const country = data[0];
 
         // Display country info
+        spinner.style.display="none";
         countryInfo.innerHTML = `
             <h2>${country.name.common}</h2>
             <p><strong>Capital:</strong> ${country.capital ? country.capital[0] : "N/A"}</p>
@@ -61,7 +62,7 @@ async function searchCountry(countryName) {
         errorMessage.textContent = error.message || "Something went wrong.";
     } finally {
         // Hide spinner
-        spinner.classList.add('hidden');
+        spinner.style.display="none";
     }
 }
 
